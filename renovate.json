@@ -3,9 +3,10 @@
   "description": [
     "The portfolio's Renovate configuration lives in sborka and is extended by name. What was here before was `config:recommended` and nothing else, which is why this repository has been taking one sborka release as two pull requests — #5 (`plugin ru.workinprogress.sborka.settings`) and #7 (`sborka`), both 0.2.0.30, neither mentioning the other. The version is named in two places, settings.gradle.kts and the catalog, and only a grouping rule makes them one change.",
     "The preset also refuses `kotlinx-datetime:*-0.6.x-compat`, which is 0.8.0 built against the OLD 0.6.x API. #8 is offering exactly that right now.",
-    "sborka's `automerge-harness` is extended second, so `github-actions` and `gradle-wrapper` updates merge themselves on green — with one exception below. The precondition holds, re-checked 2026-11-25: `check.yaml` runs the build, the conformance suite, the chart and the e2e on every `pull_request`. The exception is `publish-image.yaml`, which runs on a tag: `docker/login-action` is used there and by no pull request, so it waits for a person."
+    "sborka's `automerge-harness` is extended second, so `github-actions` and `gradle-wrapper` updates merge themselves on green — with one exception below. The precondition holds, re-checked 2026-11-25: `check.yaml` runs the build, the conformance suite, the chart and the e2e on every `pull_request`. The exception is `publish-image.yaml`, which runs on a tag: `docker/login-action` is used there and by no pull request, so it waits for a person.",
+    "sborka's `automerge-own` is extended third (2026-12-03), so non-major bumps of the portfolio's own artefacts (`io.github.youndie.*`) merge themselves on green, the way the harness does. Both of its preconditions were checked on `main` that day: a pull request runs the build, and a merge to `main` deploys nothing by itself. A rule below the extends that names one of these artefacts still wins."
   ],
-  "extends": ["github>youndie/sborka", "github>youndie/sborka:automerge-harness"],
+  "extends": ["github>youndie/sborka", "github>youndie/sborka:automerge-harness", "github>youndie/sborka:automerge-own"],
   "packageRules": [
     {
       "description": [
