@@ -24,7 +24,7 @@ plugins {
 // `ios_simulator_arm64` in their module metadata at `0.32.0.77`.
 //
 // The second constraint is the one that outlives it, and it is why the convention plugin still does
-// not fit: it declares all THREE iOS targets, and the Compose half has two. Compose Multiplatform
+// not fit: it declared all THREE iOS targets, and the Compose half has two. Compose Multiplatform
 // stopped publishing **iosX64** after `1.11.0-alpha01` — the toolkit's own artefacts show the same
 // pair, while its protocol half (`kompot-core`, `kompot-realtime`, `kompot-auth`) still ships all
 // three. So this module names its targets, and `iosX64()` is not among them.
@@ -344,18 +344,14 @@ tasks
 // AN ELEVENTH COLLISION WAS OURS. `:client` and `io.github.youndie.katcher:client` both answered to
 // `unique_name=client_commonMain`, because a klib takes its unique name from the module and "client"
 // is the most generic name there is — it went unnoticed until a dependency happened to share it.
-// `-module-name` on the COMMON metadata compilation is what renames ours; on any other compilation it
-// is redundant, because the Kotlin plugin already passes one and the compiler then says so.
+// `-module-name` on the COMMON metadata compilation used to rename ours. Since Kotlin 2.5 the plugin
+// passes one there too, `io.konekt:client` (group and name, so no longer generic), and a second one
+// is a "passed multiple times" warning that `-Werror` fails, so the override is gone.
 //
 // `configureEach` and not `named`: these tasks do not exist yet while this file is being evaluated,
 // and asking for one by name fails the build with "task not found".
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>>().configureEach {
     when (name) {
-        // The klib whose `unique_name` collided. Only this one: every other compilation is already
-        // given a `-module-name` by the Kotlin plugin, and passing a second makes the compiler say
-        // "'-module-name' is passed multiple times".
-        "compileCommonMainKotlinMetadata" -> compilerOptions.freeCompilerArgs.addAll("-module-name", "konekt-client")
-
         // The one place the third-party klibs meet, and therefore the one place `-Werror` comes off.
         "compileIosMainKotlinMetadata" -> compilerOptions.allWarningsAsErrors.set(false)
 

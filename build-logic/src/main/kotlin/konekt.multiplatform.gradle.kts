@@ -21,8 +21,8 @@ val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
 // THE TARGETS STAY HERE, and that is the one thing the shared conventions deliberately do not do.
 // `sborka.kmp` gives the mechanics — the toolchain, `-Werror`, the test framework in `commonTest` —
 // and leaves the target list where it is argued, because a target set is an argument: this one says
-// jvm, Android and all THREE iOS targets, while `:client` next door names two, Compose having
-// stopped publishing iosX64.
+// jvm, Android and the two arm64 iOS targets. It named iosX64 too until Kotlin 2.5 removed the x64
+// Apple targets; `:client` next door never did, Compose having stopped publishing it.
 kotlin {
     jvm()
 
@@ -54,7 +54,6 @@ kotlin {
         withHostTest {}
     }
 
-    iosX64()
     iosArm64()
     iosSimulatorArm64()
 }

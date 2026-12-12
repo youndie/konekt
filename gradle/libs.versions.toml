@@ -81,17 +81,11 @@ jvmToolchain = "25"
 # The shared build conventions: the coordinate, the toolchain, the style, the test platform and the
 # guard that every declared @Test ran — and, through the `wip` catalogue the release publishes, the
 # compiler. Bumping this changes how every module is built.
-sborka = "0.5.0.135"
+sborka = "0.5.0.142"
 
 # --- style -------------------------------------------------------------------------------------
 
-ktlintPlugin = "14.2.0"
-# The FORMATTER's version, separate from the plugin's and pinned explicitly — left to the plugin
-# default the style shifts whenever the plugin is bumped, which is exactly when nobody reads the
-# diff. It is a bare version string that nothing resolves, so nothing would update it either:
-# renovate is told about it by hand.
-# renovate: datasource=maven depName=com.pinterest.ktlint:ktlint-cli
-ktlint = "1.8.0"
+# ktlint and its Gradle plugin come from `sborka.lint` (through `konekt.base`), versions included.
 
 # --- the toolkits ------------------------------------------------------------------------------
 #
@@ -466,7 +460,6 @@ composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "composeMul
 # declared, and getting one wrong makes KSP report SKIPPED while the screenshot task passes with no
 # tests in it. Published to Maven Central.
 viddik = { id = "io.github.youndie.viddik", version.ref = "viddik" }
-ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintPlugin" }
 sborkaBase = { id = "io.github.youndie.sborka.base", version.ref = "sborka" }
 sborkaJvm = { id = "io.github.youndie.sborka.jvm", version.ref = "sborka" }
 sborkaKmp = { id = "io.github.youndie.sborka.kmp", version.ref = "sborka" }

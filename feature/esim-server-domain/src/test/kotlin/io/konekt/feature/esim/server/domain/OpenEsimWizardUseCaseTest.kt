@@ -40,7 +40,7 @@ class OpenEsimWizardUseCaseTest {
         runTest {
             val sessions = FakeSessions()
 
-            openerOver(sessions)(OpenEsimWizardUseCase.Params("sub-1")).getOrThrow()
+            val _ = openerOver(sessions)(OpenEsimWizardUseCase.Params("sub-1")).getOrThrow()
 
             assertEquals(1, sessions.rows.size, "opening created nothing, so the screen has no run to draw")
         }

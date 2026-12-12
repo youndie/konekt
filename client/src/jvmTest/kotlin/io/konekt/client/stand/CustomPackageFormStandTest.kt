@@ -43,6 +43,7 @@ import java.util.concurrent.Executors
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
+import kotlin.test.assertTrue
 
 // B-20'S FIRST ACCEPTANCE CRITERION, and it is the only place it can be held.
 //
@@ -152,7 +153,9 @@ class CustomPackageFormStandTest {
             // rather than matching on the label because a slider's label is a sibling text node, not
             // its own semantics, and matching it would find the row instead of the control.
             onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.SetProgress))[0]
-                .performSemanticsAction(SemanticsActions.SetProgress) { it(3f) }
+                .performSemanticsAction(SemanticsActions.SetProgress) {
+                    assertTrue(it(3f), "the slider refused step 3")
+                }
 
             // 10 GB at 150 minor units each is $15 — computed by the SERVER and formatted by it, and
             // the client owns no formatter for money at all (D15). A `$15` on this screen can only

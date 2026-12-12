@@ -11,7 +11,6 @@ plugins {
     alias(wip.plugins.kotlinMultiplatform) apply false
     alias(wip.plugins.kotlinSerialization) apply false
     alias(wip.plugins.ksp) apply false
-    alias(libs.plugins.ktlint) apply false
     // AGP, DECLARED HERE THOUGH ONLY `build-logic` AND `:androidApp` APPLY IT.
     //
     // Not decoration: a plugin declared in this block joins the classpath every module's build script

@@ -9,7 +9,6 @@ dependencies {
     implementation(wip.plugins.kotlinJvm.marker())
     implementation(wip.plugins.kotlinMultiplatform.marker())
     implementation(wip.plugins.kotlinSerialization.marker())
-    implementation(libs.plugins.ktlint.marker())
     // AGP's multiplatform LIBRARY plugin, because `konekt.multiplatform` applies it: every module
     // both sides speak now has an Android target, and a precompiled script plugin can only name a
     // plugin whose implementation is on this build's compile classpath.
