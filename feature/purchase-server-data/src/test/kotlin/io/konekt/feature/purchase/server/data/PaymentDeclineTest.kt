@@ -182,7 +182,7 @@ class PaymentDeclineTest {
         runBlocking {
             val (start, confirm) = sagaWith(MockPaymentGateway(mode = MockPaymentGateway.Mode.DECLINE))
             val started = start(StartPurchaseUseCase.Params(subscriberId, planId)).getOrThrow()
-            confirm(ConfirmPurchaseUseCase.Params(started.orderId, subscriberId)).getOrThrow()
+            val _ = confirm(ConfirmPurchaseUseCase.Params(started.orderId, subscriberId)).getOrThrow()
 
             // Not only in the response to the confirming request: a subscriber who closed the app and
             // came back must still be told why. petich carries a Compensate reason to its metrics and

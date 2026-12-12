@@ -138,7 +138,7 @@ class TariffChangeSagaTest {
     @Test
     fun `one pending change at a time`(): Unit =
         runBlocking {
-            start(StartTariffChangeUseCase.Params(subscriberId, "tr-max")).getOrThrow()
+            val _ = start(StartTariffChangeUseCase.Params(subscriberId, "tr-max")).getOrThrow()
 
             // Two would race for the same boundary and the later would win by accident of ordering —
             // and a subscriber who asked twice would have no way to know which they got.

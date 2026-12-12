@@ -120,9 +120,10 @@ class ThemeMovesNothingTest {
         @Composable
         override fun resolveColor(token: ColorToken): Color = wrapped.resolveColor(token)
 
+        // resolveSurface deliberately not overridden: that IS the defect.
+
         @Composable
         override fun resolveTypography(token: TypographyToken): TextStyle = wrapped.resolveTypography(token)
-        // resolveSurface deliberately not overridden: that IS the defect.
     }
 
     private fun render(

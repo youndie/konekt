@@ -61,7 +61,7 @@ class VerifyOtpUseCaseTest {
             coEvery { subscribers.findByMsisdn(msisdn) } returns Subscriber("sub-1", msisdn)
             coEvery { sessions.issue(any()) } returns Session("access", "refresh")
 
-            useCase(VerifyOtpUseCase.Params("15550109999", "111111")).getOrThrow()
+            val _ = useCase(VerifyOtpUseCase.Params("15550109999", "111111")).getOrThrow()
 
             coVerify(exactly = 0) { subscribers.createWithAccount(any(), any()) }
         }

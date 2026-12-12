@@ -58,7 +58,7 @@ class RequestOtpUseCaseTest {
             val stored = slot<OtpChallenge>()
             coEvery { challenges.put(capture(stored)) } returns Unit
 
-            useCase("15550109999").getOrThrow()
+            val _ = useCase("15550109999").getOrThrow()
 
             assertEquals("hash:111111", stored.captured.codeHash)
             // The stored row must not be the code. Asserted as an inequality rather than trusting the

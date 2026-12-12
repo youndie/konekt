@@ -27,6 +27,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -381,9 +382,12 @@ fun KonektApp(
     val top = KompotActionHandler { action -> handle(action) }.withOverlays(overlays)
     val raise: (KompotAction) -> Unit = { action -> top.handle(action) }
 
+    // The effect restarts per press, not per handler: a caller that passes a new `onAction` lambda
+    // on recomposition must not cancel a purchase in flight, and the next press goes to the newest.
+    val currentOnAction by rememberUpdatedState(onAction)
     LaunchedEffect(presses) {
         val action = pending ?: return@LaunchedEffect
-        onAction(action)?.let { destination ->
+        currentOnAction(action)?.let { destination ->
             // THE ANSWER IS READ BEFORE THE STACK MOVES, because the answer may ask not to be a
             // screen at all (`B-116`). Buying answers with the order's address, and while the order
             // waits for a confirmation the server asks for a SHEET over the plan page — the page
