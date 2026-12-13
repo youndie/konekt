@@ -9,12 +9,9 @@ pluginManagement {
     includeBuild("build-logic")
 
     repositories {
-        gradlePluginPortal()
-        // The Exposed Gradle plugin is published to Maven Central and NOT to the Plugin Portal, so
-        // without this line it fails with "plugin not found" — which reads like a wrong id.
-        mavenCentral()
-        google()
-
+        // First, and filtered: an error from any repository in front of it (Central answers GitHub
+        // runners 429) fails the plugin lookup as "was not found", with no status code, though the
+        // plugin is right here. See sborka's docs/migration.md.
         // The sborka plugins are published here and nowhere else, and this build cannot reach
         // them any other way: `pluginManagement` is evaluated before the sborka settings plugin
         // it fetches. viddik used to be the reason this line was here and is not any more —
@@ -33,6 +30,12 @@ pluginManagement {
                 includeGroupByRegex("io\\.github\\.youndie.*")
             }
         }
+        gradlePluginPortal()
+        // The Exposed Gradle plugin is published to Maven Central and NOT to the Plugin Portal, so
+        // without this line it fails with "plugin not found" — which reads like a wrong id.
+        mavenCentral()
+        google()
+
     }
 }
 
