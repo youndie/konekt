@@ -12,6 +12,9 @@ plugins {
     id("konekt.base")
     id("org.jetbrains.kotlin.jvm")
     id("io.github.youndie.sborka.jvm")
+    // Mutation testing (kaputt, through sborka) for every JVM module: nothing is instrumented until
+    // `mutationTest` is named; then the lines changed since origin/main are.
+    id("io.github.youndie.sborka.mutation")
 }
 
 kotlin {

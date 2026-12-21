@@ -27,6 +27,7 @@ dependencies {
     implementation(libs.plugins.sborkaJvm.marker())
     implementation(libs.plugins.sborkaKmp.marker())
     implementation(libs.plugins.sborkaLint.marker())
+    implementation(libs.plugins.sborkaMutation.marker())
     implementation(libs.plugins.sborkaTest.marker())
 }
 
